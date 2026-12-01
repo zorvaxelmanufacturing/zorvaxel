@@ -10,11 +10,15 @@ function JsonLd({ data }: JsonLdProps) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
+function resolveContactPhone(): string {
+  return SITE.contact.phone.href?.startsWith("tel:")
+    ? SITE.contact.phone.href.slice(4)
+    : "+919894451947";
+}
+
 export function LocalBusinessJsonLd() {
   const origin = SITE.origin || "https://zorvaxel.com";
-  const phone = SITE.contact.phone.href?.startsWith("tel:")
-    ? SITE.contact.phone.href.slice(4)
-    : "+918144451947";
+  const phone = resolveContactPhone();
   const email = SITE.contact.email.href?.startsWith("mailto:")
     ? SITE.contact.email.href.slice(7)
     : "lab@zorvaxel.com";
@@ -132,6 +136,7 @@ export function FAQPageJsonLd({
 
 export function WebSiteJsonLd() {
   const origin = SITE.origin || "https://zorvaxel.com";
+  const phone = resolveContactPhone();
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -165,7 +170,7 @@ export function WebSiteJsonLd() {
         image: `${origin}/og-image`,
         description: SITE.description,
         slogan: SITE.tagline,
-        telephone: "+918144451947",
+        telephone: phone,
         email: "lab@zorvaxel.com",
         address: {
           "@type": "PostalAddress",
@@ -210,7 +215,7 @@ export function WebSiteJsonLd() {
         ],
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+918144451947",
+          telephone: phone,
           contactType: "customer service",
           areaServed: "IN",
           availableLanguage: ["English", "Tamil"],

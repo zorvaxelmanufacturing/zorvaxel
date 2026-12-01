@@ -93,16 +93,16 @@ export const SITE = {
       workingHours: "Working hours",
     },
     phone: {
-      label: "+91 81444 51947",
-      href: "tel:+918144451947",
+      label: "+91 98944 51947",
+      href: "tel:+919894451947",
     },
     email: {
       label: "lab@zorvaxel.com",
       href: "mailto:lab@zorvaxel.com",
     },
     whatsapp: {
-      label: "+91 81444 51947",
-      number: "918144451947",
+      label: "+91 98944 51947",
+      number: "919894451947",
     },
     address: "13/1, Varada Raja Perumal Koil Street, Tondiarpet, Chennai, Tamil Nadu 600081",
     workingHours: "Mon – Fri: 9:00 AM – 6:30 PM IST · Sat: 9:00 AM – 1:30 PM IST",
