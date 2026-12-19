@@ -3,6 +3,7 @@ import { BatchEnquiryFloat } from "@/components/BatchEnquiryFloat";
 import { BlogCard } from "@/components/BlogCard";
 import { Button } from "@/components/Button";
 import { HomeHero } from "@/components/HomeHero";
+import { FAQPageJsonLd, ServiceCatalogJsonLd } from "@/components/JsonLd";
 import { Marquee } from "@/components/Marquee";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ServiceRow } from "@/components/ServiceRow";
@@ -19,6 +20,20 @@ export const metadata = createPageMetadata({
   title: SITE.seo.home.title,
   description: SITE.seo.home.description,
   path: "/",
+  keywords: [
+    "private label serum manufacturer India",
+    "low MOQ serum manufacturer",
+    "50 unit serum manufacturing Chennai",
+    "serum contract filling India",
+    "ISO 8 cleanroom cosmetic manufacturing",
+    "small batch skincare manufacturer India",
+  ],
+  ogImage: {
+    title: SITE.home.hero.title,
+    eyebrow: SITE.home.hero.label,
+    subtitle: "50-Unit Pilot MOQ · 7-Day Dispatch · ISO 8 Cleanroom",
+    badge: "NO MOQ · CHENNAI LAB",
+  },
 });
 
 export default function HomePage() {
@@ -27,6 +42,8 @@ export default function HomePage() {
   return (
     <>
       <main className="page-main" id="main-content">
+      <ServiceCatalogJsonLd />
+      <FAQPageJsonLd questions={SITE.home.faq} />
       <HomeHero />
 
       <Marquee accessibleLabel={SITE.shortDescription} items={SITE.home.marquee} />
@@ -83,6 +100,26 @@ export default function HomePage() {
               </RevealItem>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-faq-title" className="page-section service-faq">
+        <div className="page-shell service-faq__inner">
+          <Reveal>
+            <div className="service-faq__header">
+              <p className="eyebrow">{SITE.home.faqEyebrow}</p>
+              <h2 id="home-faq-title">{SITE.home.faqHeading}</h2>
+              <p className="service-faq__intro">{SITE.home.faqIntro}</p>
+            </div>
+            <div className="service-faq__items">
+              {SITE.home.faq.map((item) => (
+                <details className="service-faq__item" key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

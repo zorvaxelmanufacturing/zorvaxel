@@ -8,15 +8,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/api/*"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/api/*"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: new URL("/sitemap.xml", origin).toString(),
-    host: origin,
   };
 }

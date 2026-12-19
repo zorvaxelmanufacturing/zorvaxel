@@ -236,9 +236,9 @@ export function BlogSidebar({
         <div className="blog-toc-cta__tag">
           {lang === "ta" ? "நேரடி ஆய்வக மதிப்பீடு" : "DIRECT LAB ESTIMATE"}
         </div>
-        <h4 className="blog-toc-cta__title">
+        <h2 className="blog-toc-cta__title">
           {lang === "ta" ? "தயாரிப்பைத் திட்டமிடுகிறீர்களா?" : "Planning a batch?"}
-        </h4>
+        </h2>
         <p className="blog-toc-cta__text">
           {lang === "ta"
             ? "சென்னையில் ஃபார்முலேஷன், நிரப்புதல் மற்றும் பேக்கேஜிங் உள்ளிட்ட தெளிவான விவரங்கள் — 50 பாட்டில்கள் முதல்."

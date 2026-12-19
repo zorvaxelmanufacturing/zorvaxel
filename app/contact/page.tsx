@@ -1,5 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
-import { LocalBusinessJsonLd } from "@/components/JsonLd";
+import { BreadcrumbListJsonLd, ContactPageJsonLd } from "@/components/JsonLd";
 import { getWhatsAppHref, SITE } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -7,6 +7,18 @@ export const metadata = createPageMetadata({
   title: SITE.seo.contact.title,
   description: SITE.seo.contact.description,
   path: "/contact",
+  keywords: [
+    "serum manufacturing quote India",
+    "private label skincare enquiry Chennai",
+    "50 unit serum pilot batch quote",
+    "contract filling enquiry India",
+  ],
+  ogImage: {
+    title: "Request an itemised serum batch quote in 24h.",
+    eyebrow: "ZORVAXEL BATCH ENQUIRY · CHENNAI",
+    subtitle: "50-Unit Pilot MOQ · Ready Formulas or Contract Filling · Direct Lab Reply",
+    badge: "24H LAB QUOTE",
+  },
 });
 
 type ContactPageProps = {
@@ -20,7 +32,13 @@ export default async function ContactPage(props: ContactPageProps) {
 
   return (
     <main className="page-main contact-page" id="main-content">
-      <LocalBusinessJsonLd />
+      <BreadcrumbListJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Batch Enquiry", path: "/contact" },
+        ]}
+      />
+      <ContactPageJsonLd />
       <header className="page-shell page-heading contact-heading">
         <p className="eyebrow">{SITE.contactPage.eyebrow}</p>
         <h1>{SITE.contactPage.title}</h1>

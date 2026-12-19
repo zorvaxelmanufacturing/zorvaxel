@@ -9,12 +9,20 @@ const allowedCategories: readonly string[] = SITE.blog.categories;
 
 export type BlogLocale = "en" | "ta";
 
+const faqItemSchema = z.object({
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+});
+
 const frontmatterSchema = z.object({
   title: z.string().trim().min(1),
   seoTitle: z.string().trim().min(1).max(120).optional(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  updatedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   category: z.string().refine((category) => allowedCategories.includes(category)),
   excerpt: z.string().trim().min(1).max(400),
+  keywords: z.array(z.string().trim().min(1)).optional(),
+  faq: z.array(faqItemSchema).optional(),
 });
 
 type Frontmatter = z.infer<typeof frontmatterSchema>;
@@ -24,6 +32,7 @@ export type BlogPost = Frontmatter & {
   lang: BlogLocale;
   displayDate: string;
   readingTime: string;
+  wordCount: number;
   content: string;
 };
 
@@ -63,8 +72,15 @@ function getPostFromFile(fileName: string): BlogPost {
     lang,
     content: parsed.content.trim(),
     displayDate,
+    wordCount,
     readingTime: isTamil ? `${minutes} நிமிட வாசிப்பு` : `${minutes} min read`,
   };
+}
+
+export function hasPostLocale(slug: string, locale: BlogLocale): boolean {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return false;
+  const targetFile = locale === "ta" ? `${slug}.ta.mdx` : `${slug}.mdx`;
+  return fs.existsSync(path.join(postsDirectory, targetFile));
 }
 
 export function getPosts(locale: BlogLocale = "en"): BlogPost[] {

@@ -143,7 +143,7 @@ export function ComparisonTable({
     <div className="article-table-wrapper">
       {(title || subtitle) && (
         <div className="article-table-header">
-          {title && <h4 className="article-table-title">{title}</h4>}
+          {title && <h3 className="article-table-title">{title}</h3>}
           {subtitle && <p className="article-table-subtitle">{subtitle}</p>}
         </div>
       )}
@@ -315,7 +315,7 @@ export function Checklist({
 }) {
   return (
     <div className="article-checklist">
-      {title && <h4 className="article-checklist__title">{title}</h4>}
+      {title && <h3 className="article-checklist__title">{title}</h3>}
       {children ? (
         children
       ) : (

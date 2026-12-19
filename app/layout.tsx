@@ -38,9 +38,12 @@ export const metadata = createPageMetadata({
 });
 
 metadata.icons = {
-  icon: "/dropper-mark.svg",
-  shortcut: "/dropper-mark.svg",
-  apple: "/dropper-mark.svg",
+  icon: [
+    { url: "/dropper-mark.png", sizes: "512x512", type: "image/png" },
+    { url: "/dropper-mark.svg", type: "image/svg+xml" },
+  ],
+  shortcut: "/dropper-mark.png",
+  apple: "/dropper-mark.png",
 };
 metadata.manifest = "/manifest.webmanifest";
 

@@ -47,7 +47,7 @@ const STATS: StatItem[] = [
 export function AboutHeroStats() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
-  const [counts, setCounts] = useState<number[]>([0, 0, 0, 0]);
+  const [counts, setCounts] = useState<number[]>([50, 7, 8, 1]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -64,6 +64,7 @@ export function AboutHeroStats() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setCounts([0, 0, 0, 0]);
           setHasStarted(true);
           observer.disconnect();
         }
@@ -135,7 +136,7 @@ export function AboutHeroStats() {
                   </span>
                   <span className="about-hero-stat-card__unit">{stat.unit}</span>
                 </div>
-                <h3 className="about-hero-stat-card__label">{stat.label}</h3>
+                <h2 className="about-hero-stat-card__label">{stat.label}</h2>
                 <p className="about-hero-stat-card__detail">{stat.detail}</p>
               </div>
             );

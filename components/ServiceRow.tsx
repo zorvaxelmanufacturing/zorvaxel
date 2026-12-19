@@ -10,7 +10,7 @@ export function ServiceRow({ service }: ServiceRowProps) {
     <Link
       aria-label={`Service ${service.number}: ${service.title} (${service.moq})`}
       className="service-row"
-      href={`/services#service-${service.number}`}
+      href={`/services/${service.slug}`}
     >
       <span aria-hidden="true" className="service-row__number">{service.number}</span>
       <span className="service-row__main">

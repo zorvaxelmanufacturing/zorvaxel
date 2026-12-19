@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
-import { ArticleJsonLd } from "@/components/JsonLd";
+import {
+  ArticleJsonLd,
+  BreadcrumbListJsonLd,
+  FAQPageJsonLd,
+} from "@/components/JsonLd";
 import {
   ArticleIllustration,
   Callout,
@@ -23,6 +27,7 @@ import {
   getPosts,
   getPostSlugs,
   getTableOfContents,
+  hasPostLocale,
   slugifyHeading,
   type BlogLocale,
 } from "@/lib/blog";
@@ -53,14 +58,43 @@ export async function generateMetadata({
     };
   }
 
+  const hasEn = hasPostLocale(post.slug, "en");
+  const hasTa = hasPostLocale(post.slug, "ta");
+  const enPost = hasEn ? getPostBySlug(post.slug, "en") : null;
+  const alternateLanguages: Record<string, string> = {};
+  if (hasEn) alternateLanguages["en-IN"] = `/blog/${post.slug}`;
+  if (hasTa) alternateLanguages["ta-IN"] = `/blog/${post.slug}?lang=ta`;
+  if (hasEn || hasTa) {
+    alternateLanguages["x-default"] = hasEn ? `/blog/${post.slug}` : `/blog/${post.slug}?lang=ta`;
+  }
+
+  const ogTitle =
+    post.lang === "ta"
+      ? (enPost?.seoTitle ?? enPost?.title ?? post.slug.replace(/-/g, " "))
+      : (post.seoTitle ?? post.title);
+  const ogBadge =
+    post.lang === "ta"
+      ? (enPost?.readingTime ?? "TAMIL GUIDE").toUpperCase()
+      : post.readingTime.toUpperCase();
+
   return createPageMetadata({
     title: post.seoTitle ?? post.title,
     description: post.excerpt,
-    path: locale === "ta" ? `/blog/${post.slug}?lang=ta` : `/blog/${post.slug}`,
+    path: post.lang === "ta" ? `/blog/${post.slug}?lang=ta` : `/blog/${post.slug}`,
+    keywords: post.keywords,
     openGraphType: "article",
     openGraphTitle: post.title,
     publishedTime: post.date,
+    modifiedTime: post.updatedDate ?? post.date,
     section: post.category,
+    locale: post.lang === "ta" ? "ta_IN" : "en_IN",
+    alternateLanguages: Object.keys(alternateLanguages).length > 1 ? alternateLanguages : undefined,
+    ogImage: {
+      title: ogTitle,
+      eyebrow: "ZORVAXEL FOUNDER NOTE · CHENNAI LAB",
+      subtitle: enPost?.excerpt ?? post.excerpt,
+      badge: ogBadge,
+    },
   });
 }
 
@@ -87,6 +121,20 @@ const mdxComponents = {
       {children}
     </blockquote>
   ),
+  a: ({ href, children, ...props }: ComponentProps<"a">) => {
+    if (href && href.startsWith("/")) {
+      return (
+        <Link href={href} {...props}>
+          {children}
+        </Link>
+      );
+    }
+    return (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    );
+  },
   StatGrid,
   StatCard,
   Callout,
@@ -104,12 +152,13 @@ export default async function BlogArticlePage({ params, searchParams }: BlogArti
   const post = getPostBySlug(slug, locale);
   if (!post) notFound();
 
+  const enPost = hasPostLocale(post.slug, "en") ? getPostBySlug(post.slug, "en") : null;
   const [compiled, allPosts] = await Promise.all([
     compileMDX({ source: post.content, components: mdxComponents }),
-    Promise.resolve(getPosts(locale)),
+    Promise.resolve(getPosts(post.lang)),
   ]);
 
-  const i18n = SITE.blog.i18n[locale];
+  const i18n = SITE.blog.i18n[post.lang];
   const tableOfContents = getTableOfContents(post.content);
 
   // Determine sequential Next Post
@@ -125,16 +174,42 @@ export default async function BlogArticlePage({ params, searchParams }: BlogArti
   const theme = getCategoryTheme(post.category, post.slug);
 
   return (
-    <main className="page-main blog-post-page" id="main-content">
+    <main className="page-main blog-post-page" id="main-content" lang={post.lang}>
       <ReadingProgressBar />
-      <ArticleJsonLd post={post} />
+      <BreadcrumbListJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          {
+            name: post.lang === "ta" ? "குறிப்புகள்" : "Notes",
+            path: post.lang === "ta" ? "/blog?lang=ta" : "/blog",
+          },
+          {
+            name: post.title,
+            path: post.lang === "ta" ? `/blog/${post.slug}?lang=ta` : `/blog/${post.slug}`,
+          },
+        ]}
+      />
+      <ArticleJsonLd
+        ogBadge={
+          post.lang === "ta"
+            ? (enPost?.readingTime ?? "TAMIL GUIDE").toUpperCase()
+            : post.readingTime.toUpperCase()
+        }
+        ogTitle={
+          post.lang === "ta"
+            ? (enPost?.seoTitle ?? enPost?.title ?? post.slug.replace(/-/g, " "))
+            : (post.seoTitle ?? post.title)
+        }
+        post={post}
+      />
+      {post.faq?.length ? <FAQPageJsonLd questions={post.faq} /> : null}
 
       {/* Editorial Article Header */}
       <header className="page-shell blog-post-header">
         <div className="blog-post-header__nav">
           <Link
             className="blog-post-header__back"
-            href={locale === "ta" ? "/blog?lang=ta" : "/blog"}
+            href={post.lang === "ta" ? "/blog?lang=ta" : "/blog"}
           >
             <span aria-hidden="true">←</span> {i18n.backToIndex}
           </Link>
@@ -148,8 +223,8 @@ export default async function BlogArticlePage({ params, searchParams }: BlogArti
             >
               <Link
                 href={`/blog/${post.slug}`}
-                className={`blog-article-lang-pill${locale === "en" ? " is-active" : ""}`}
-                aria-pressed={locale === "en"}
+                className={`blog-article-lang-pill${post.lang === "en" ? " is-active" : ""}`}
+                aria-pressed={post.lang === "en"}
                 title="Read in English"
               >
                 English
@@ -157,8 +232,8 @@ export default async function BlogArticlePage({ params, searchParams }: BlogArti
               <span className="blog-article-lang-sep" aria-hidden="true">/</span>
               <Link
                 href={`/blog/${post.slug}?lang=ta`}
-                className={`blog-article-lang-pill${locale === "ta" ? " is-active" : ""}`}
-                aria-pressed={locale === "ta"}
+                className={`blog-article-lang-pill${post.lang === "ta" ? " is-active" : ""}`}
+                aria-pressed={post.lang === "ta"}
                 title="தமிழில் படிக்கவும்"
               >
                 தமிழ்
@@ -207,18 +282,42 @@ export default async function BlogArticlePage({ params, searchParams }: BlogArti
             tableOfContents={tableOfContents}
             articleTitle={post.title}
             articleSlug={post.slug}
-            lang={locale}
+            lang={post.lang}
           />
         ) : null}
         <article className="article-body">{compiled.content}</article>
       </div>
+
+      {/* Article-specific FAQ Accordion matching FAQPage JSON-LD */}
+      {post.faq?.length ? (
+        <section aria-labelledby="article-faq-title" className="page-section service-faq">
+          <div className="page-shell service-faq__inner">
+            <div className="service-faq__header">
+              <p className="eyebrow">
+                {post.lang === "ta" ? "அடிக்கடி கேட்கப்படும் கேள்விகள்" : "FREQUENTLY ASKED QUESTIONS"}
+              </p>
+              <h2 id="article-faq-title">
+                {post.lang === "ta" ? "இந்த வழிகாட்டி குறித்த சுருக்கமான பதில்கள்" : "Quick answers from this guide"}
+              </h2>
+            </div>
+            <div className="service-faq__items">
+              {post.faq.map((item) => (
+                <details className="service-faq__item" key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Comprehensive End-of-Article Suite */}
       <ArticleFooter
         currentSlug={post.slug}
         nextPost={nextPost}
         relatedPosts={relatedPosts}
-        lang={locale}
+        lang={post.lang}
       />
     </main>
   );

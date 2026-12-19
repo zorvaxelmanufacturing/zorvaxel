@@ -36,24 +36,34 @@ export const SITE = {
   locale: "en_IN",
   seo: {
     home: {
-      title: "Zorvaxel — Private Label Serum Manufacturer & Contract Filling in Chennai",
-      description: "Zorvaxel is a private label serum manufacturer and contract filling laboratory in Chennai. Ready formulas, cleanroom filling, and custom packaging with no MOQ.",
+      title: "Zorvaxel — Private Label Serum Manufacturer India (50 MOQ)",
+      description:
+        "Zorvaxel is a private label serum manufacturer and ISO 8 cleanroom contract filling lab in Chennai. Ready formulas, custom labels & 50-unit pilot runs in 7 days.",
     },
     services: {
-      title: "Serum Branding, Filling & Packaging Services — No MOQ",
-      description: "Zorvaxel provides ready serum formulas, cleanroom contract filling, custom dropper bottles, label design, and foil stamping in Chennai with no MOQ.",
+      title: "Serum Formulation, Contract Filling & Packaging | Zorvaxel",
+      description:
+        "5 modular serum manufacturing services in Chennai: ready formulas (no MOQ), custom dropper bottles, ISO 8 contract filling & label design. Get a 24h quote.",
     },
     about: {
-      title: "About Zorvaxel — Chennai Cleanroom Serum Lab",
-      description: "Learn about Zorvaxel, South India's small-batch serum filling and private label laboratory in Chennai, working with founders, doctors, and clinics at any batch size.",
+      title: "Chennai ISO 8 Cleanroom Serum Lab · 50-Unit MOQ | Zorvaxel",
+      description:
+        "Inside Zorvaxel's Chennai cleanroom serum lab: Class 100,000 HEPA filling, nitrogen purge, ±0.5% dosing & 50-unit pilot batches for Indian skincare brands.",
     },
     blog: {
-      title: "Founder Notes — Serum Packaging & Formulations",
-      description: "Practical notes from the Zorvaxel technical team on launching a serum brand: private label formulation, cleanroom filling, packaging, and CDSCO compliance.",
+      title: "Serum Brand Launch, Packaging & Cost Guides | Zorvaxel",
+      description:
+        "Practical guides from Zorvaxel's Chennai lab on serum manufacturing costs in India, dropper bottle testing, private label vs contract filling & CDSCO labels.",
+    },
+    blogTa: {
+      title: "சீரம் பிராண்ட் தொடக்கம் & பேக்கேஜிங் வழிகாட்டிகள் | Zorvaxel",
+      description:
+        "இந்தியாவில் சீரம் தயாரிப்பு செலவு, டிராப்பர் பாட்டில் தேர்வு, பிரைவேட் லேபிள் vs ஒப்பந்த நிரப்புதல் மற்றும் லேபிள் விதிகள் குறித்த ஆய்வக வழிகாட்டிகள்.",
     },
     contact: {
-      title: "Contact Zorvaxel — Serum Manufacturing & Pilot Batch Enquiry",
-      description: "Contact the Zorvaxel laboratory in Chennai for serum formulations, contract filling quotes, and small-batch pilot runs. Direct lab reply within 24 hours.",
+      title: "Get a 24h Serum Batch Quote · No MOQ | Zorvaxel Chennai",
+      description:
+        "Request an itemised quote for private label serums or cleanroom contract filling in Chennai. Start from 50 bottles with direct lab reply within 24 hours.",
     },
     notFound: {
       title: "Page not found",
@@ -97,8 +107,8 @@ export const SITE = {
       href: "tel:+919894451947",
     },
     email: {
-      label: "lab@zorvaxel.com",
-      href: "mailto:lab@zorvaxel.com",
+      label: "zorvaxel.manufacturing@gmail.com",
+      href: "mailto:zorvaxel.manufacturing@gmail.com",
     },
     whatsapp: {
       label: "+91 98944 51947",
@@ -176,6 +186,42 @@ export const SITE = {
       title: "Have a formula already? Want to use one of Zorvaxel's ready serums?",
       action: "Start your first batch",
     },
+    faqEyebrow: "COMMON BUYER QUESTIONS",
+    faqHeading: "Answers before you request a batch quote.",
+    faqIntro:
+      "Clear answers on 50-unit pilot runs, ready serum formulas, cleanroom contract filling, CDSCO-ready labelling, and pan-India delivery.",
+    faq: [
+      {
+        question: "What is the minimum order quantity (MOQ) at Zorvaxel?",
+        answer:
+          "Services 01 (ready formulas), 03 (contract filling), 04 (label & carton design), and 05 (label application & foil stamping) have no MOQ—you can start with a 50-unit pilot batch. Only custom packaging (Service 02) carries a low supplier MOQ.",
+      },
+      {
+        question: "How much does a small-batch private label serum run cost in India?",
+        answer:
+          "Ready-formula filled bottles typically start from ₹180–₹380 per unit depending on the active complex and container. We send an itemised landed quote within 24 hours with zero hidden setup fees on stocked formulas.",
+      },
+      {
+        question: "Can I bring my own serum formula for cleanroom contract filling?",
+        answer:
+          "Yes. Under Service 03, brands, dermatologists, and labs ship bulk serum to our Chennai ISO 8 cleanroom. We handle ±0.5% volumetric peristaltic dosing, nitrogen headspace flush, capping, sealing, lot coding, and packing.",
+      },
+      {
+        question: "How fast can Zorvaxel dispatch a 50-unit pilot serum batch?",
+        answer:
+          "Once labels are approved, ready-formula batches dispatch in 7–10 working days and contract filling batches dispatch in 5–7 working days via insured air express across all India pin codes.",
+      },
+      {
+        question: "Do you help with CDSCO cosmetic labelling and INCI artwork?",
+        answer:
+          "Yes. Service 04 provides print-ready bottle label and outer carton dielines formatted for Indian cosmetic rules—including INCI ingredient ordering, MRP, batch number, manufacturing details, and GS1 barcode placement.",
+      },
+      {
+        question: "Who owns the brand, packaging artwork, and formula rights?",
+        answer:
+          "You retain 100% ownership of your brand name, trademarks, artwork, and customer data. Proprietary formulas supplied for contract filling are protected under NDA, and ready formulas carry zero royalties.",
+      },
+    ],
     batchEnquiryFloat: {
       pillTitle: "Batch Enquiry",
       pillSubtitle: "No MOQ · 24h quote",
@@ -216,7 +262,18 @@ export const SITE = {
     items: [
       {
         number: "01",
+        slug: "ready-formula-private-label-serums",
         title: "Ready formulas, your brand",
+        seoTitle: "Ready-Formula Private Label Serums India (No MOQ) | Zorvaxel",
+        seoDescription:
+          "Launch private label brightening, hydration, barrier repair & anti-ageing serums in stocked dropper bottles with no MOQ. 7–10 day dispatch from Chennai.",
+        keywords: [
+          "private label serum manufacturer India",
+          "ready formula face serum India",
+          "no MOQ private label skincare",
+          "50 unit serum manufacturing Chennai",
+        ],
+        relatedGuideSlug: "private-label-vs-contract-filling",
         shortDescription:
           "Choose from our ready serum formulas and we fill them into packaging we already stock. No minimum order.",
         description:
@@ -226,6 +283,18 @@ export const SITE = {
           "Choice of ready serum formulas",
           "Filling into stocked dropper bottles",
           "Standard glass and cap options",
+        ],
+        faq: [
+          {
+            question: "What ready-to-brand serum formulas can I start with?",
+            answer:
+              "You can select from ready brightening, hydration, barrier repair, and anti-ageing serum formulations filled directly into stocked glass dropper bottles under your brand name.",
+          },
+          {
+            question: "Is there really no minimum order quantity for ready formulas?",
+            answer:
+              "Yes. Because both the tested serum bases and standard dropper bottles are stocked in Chennai, you can validate your market with a 50-unit pilot run without factory MOQ lock-in.",
+          },
         ],
         moq: "No MOQ",
         illustration: "dropper",
@@ -238,7 +307,18 @@ export const SITE = {
       },
       {
         number: "02",
+        slug: "custom-serum-packaging",
         title: "Custom packaging",
+        seoTitle: "Custom Serum Packaging & Bottles India (Low MOQ) | Zorvaxel",
+        seoDescription:
+          "Ready-to-brand serums filled into custom-coloured glass dropper bottles, airless pumps & outer cartons in Chennai with low MOQ and 3–4 week turnaround.",
+        keywords: [
+          "custom serum packaging India",
+          "custom dropper bottle skincare",
+          "low MOQ custom cosmetic packaging",
+          "airless pump serum packaging Chennai",
+        ],
+        relatedGuideSlug: "choosing-a-dropper-bottle",
         shortDescription:
           "The same ready formulas, filled into packaging made to your brand. A small minimum run applies.",
         description:
@@ -248,6 +328,18 @@ export const SITE = {
           "Choice of ready serum formulas",
           "Bottle colour and finish selection",
           "Cap, dropper style and printing options",
+        ],
+        faq: [
+          {
+            question: "Why does Service 02 have a low MOQ instead of zero MOQ?",
+            answer:
+              "Custom glass colours, specialty closures, and direct bottle printing are produced by packaging suppliers that enforce a small batch minimum, though our thresholds remain far lower than mass contract factories.",
+          },
+          {
+            question: "Can I choose airless pumps as well as glass dropper bottles?",
+            answer:
+              "Yes. Depending on formula viscosity and active sensitivity, you can specify amber or coated glass dropper bottles or airless pumps with matching outer cartons.",
+          },
         ],
         moq: "Low MOQ",
         illustration: "carton",
@@ -260,7 +352,18 @@ export const SITE = {
       },
       {
         number: "03",
+        slug: "serum-contract-filling-chennai",
         title: "Contract filling and packaging",
+        seoTitle: "Serum Contract Filling in Chennai · ISO 8 Cleanroom | Zorvaxel",
+        seoDescription:
+          "ISO 8 cleanroom contract filling for your own bulk serum in Chennai. ±0.5% peristaltic dosing, nitrogen purge, capping & lot coding with no MOQ.",
+        keywords: [
+          "serum contract filling Chennai",
+          "cosmetic contract filling India",
+          "ISO 8 cleanroom serum filling",
+          "small batch liquid filling skincare",
+        ],
+        relatedGuideSlug: "private-label-vs-contract-filling",
         shortDescription:
           "Bring your own ready serum. We fill it, cap it, seal it and pack it — then return the finished batch.",
         description:
@@ -270,6 +373,18 @@ export const SITE = {
           "Filling into bottles or airless pumps",
           "Capping and sealing",
           "Packing the finished batch",
+        ],
+        faq: [
+          {
+            question: "What cleanroom protections are used during contract serum filling?",
+            answer:
+              "Your bulk serum is filled inside our ISO 8 (Class 100,000) HEPA-filtered fill bay using ±0.5% volumetric peristaltic dosing and nitrogen headspace flushing before sealing.",
+          },
+          {
+            question: "Do you sign an NDA when I supply my own bulk serum formula?",
+            answer:
+              "Yes. Your formulation IP remains 100% yours and is protected under strict non-disclosure, with batch retain vials and a Certificate of Analysis issued for every run.",
+          },
         ],
         moq: "No MOQ",
         illustration: "filling-nozzle",
@@ -282,7 +397,18 @@ export const SITE = {
       },
       {
         number: "04",
+        slug: "cdsco-label-carton-design",
         title: "Label and outer carton design",
+        seoTitle: "CDSCO-Compliant Serum Label & Carton Design India | Zorvaxel",
+        seoDescription:
+          "Print-ready serum bottle label & outer carton dielines with INCI ingredient layout, MRP & GS1 barcodes. Flat fee per design, no MOQ, 3–5 day proofing.",
+        keywords: [
+          "CDSCO cosmetic label design India",
+          "serum bottle label artwork",
+          "outer carton dieline skincare India",
+          "INCI cosmetic labelling layout",
+        ],
+        relatedGuideSlug: "cdsco-cosmetic-labelling-requirements-india",
         shortDescription:
           "Print-ready layouts for your bottle label and carton — ingredients, usage text and barcode included. Charged per design.",
         description:
@@ -292,6 +418,18 @@ export const SITE = {
           "Bottle label layout",
           "Outer carton layout",
           "Ingredients, usage and barcode placement",
+        ],
+        faq: [
+          {
+            question: "Are the label and carton files ready for Indian cosmetic printers?",
+            answer:
+              "Yes. We deliver press-ready PDF/AI dielines sized to your exact bottle curvature and outer mono-carton, including INCI ingredient ordering, MRP, batch blocks, and GS1 barcode placement.",
+          },
+          {
+            question: "Does the flat design fee change if I print 50 vs 5,000 units?",
+            answer:
+              "No. Label and outer carton design is billed as a single flat fee per design regardless of your print run size.",
+          },
         ],
         moq: "No MOQ",
         illustration: "label-sheet",
@@ -304,7 +442,18 @@ export const SITE = {
       },
       {
         number: "05",
+        slug: "serum-label-application-foil-stamping",
         title: "Label stamping and application",
+        seoTitle: "Serum Label Application & Hot-Foil Stamping (No MOQ) | Zorvaxel",
+        seoDescription:
+          "Bubble-free bottle & carton label application plus gold/silver hot-foil stamping in Chennai at any batch size. 2–4 day turnaround with no MOQ.",
+        keywords: [
+          "serum bottle labelling service India",
+          "hot foil stamping cosmetic labels Chennai",
+          "small batch bottle label application",
+          "gold foil serum carton finishing",
+        ],
+        relatedGuideSlug: "choosing-a-dropper-bottle",
         shortDescription:
           "Your printed labels applied to bottles and cartons, neatly, in any quantity. Gold and silver foil stamping available.",
         description:
@@ -314,6 +463,18 @@ export const SITE = {
           "Label application on bottles",
           "Label application on cartons",
           "Hot-foil stamping on request (gold or silver)",
+        ],
+        faq: [
+          {
+            question: "Can you apply labels I already printed elsewhere?",
+            answer:
+              "Yes. Send your printed labels along with your bottles or cartons, and we apply them neatly without skew or air bubbles in any batch quantity.",
+          },
+          {
+            question: "Is gold or silver hot-foil stamping available on small pilot runs?",
+            answer:
+              "Yes. Gold and silver hot-foil stamping can be requested alongside label and carton finishing without needing an industrial 5,000-unit run.",
+          },
         ],
         moq: "No MOQ",
         illustration: "label-sheet",

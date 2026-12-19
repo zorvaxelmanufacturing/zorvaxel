@@ -24,6 +24,11 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            {SITE.services.items.map((service) => (
+              <Link href={`/services/${service.slug}`} key={service.slug}>
+                {service.title}
+              </Link>
+            ))}
           </div>
           <div className="site-footer__column site-footer__contact">
             <span className="eyebrow site-footer__label">{SITE.contact.locationHeading}</span>

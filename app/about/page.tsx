@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import { Button } from "@/components/Button";
+import { AboutPageJsonLd, BreadcrumbListJsonLd } from "@/components/JsonLd";
 import { SectionHeader } from "@/components/SectionHeader";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -16,6 +17,19 @@ export const metadata = createPageMetadata({
   title: SITE.seo.about.title,
   description: SITE.seo.about.description,
   path: "/about",
+  keywords: [
+    "Zorvaxel Chennai laboratory",
+    "ISO 8 cleanroom cosmetic manufacturing India",
+    "Class 100000 cleanroom serum filling",
+    "small batch skincare lab Chennai",
+    "dermatologist private label serum lab",
+  ],
+  ogImage: {
+    title: SITE.about.title,
+    eyebrow: SITE.about.eyebrow,
+    subtitle: "Class 100,000 HEPA Cleanroom · ±0.5% Peristaltic Dosing · N2 Purge",
+    badge: "ISO 8 · CHENNAI",
+  },
 });
 
 export default function AboutPage() {
@@ -23,6 +37,13 @@ export default function AboutPage() {
 
   return (
     <main className="page-main about-page" id="main-content">
+      <BreadcrumbListJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
+      <AboutPageJsonLd />
       {/* Chapter 1: Hero Mission */}
       <header className="page-section about-hero">
         <div className="page-shell">

@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { FAQPageJsonLd } from "@/components/JsonLd";
+import { BreadcrumbListJsonLd, FAQPageJsonLd, ServiceCatalogJsonLd } from "@/components/JsonLd";
 import { ServiceVisualCard } from "@/components/ServiceVisualCard";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -12,11 +12,31 @@ export const metadata = createPageMetadata({
   title: SITE.seo.services.title,
   description: SITE.seo.services.description,
   path: "/services",
+  keywords: [
+    "private label serum formulation India",
+    "serum contract filling Chennai",
+    "custom serum dropper packaging India",
+    "CDSCO cosmetic label design",
+    "small batch cosmetic filling no MOQ",
+  ],
+  ogImage: {
+    title: "Five modular serum services. Start with 50 units.",
+    eyebrow: "ZORVAXEL SERVICES · CHENNAI",
+    subtitle: "Ready formulas, custom packaging, ISO 8 contract filling & CDSCO label design.",
+    badge: "NO MOQ · 5–10 DAY LEAD",
+  },
 });
 
 export default function ServicesPage() {
   return (
     <main className="page-main services-page" id="main-content">
+      <BreadcrumbListJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+      <ServiceCatalogJsonLd />
       <FAQPageJsonLd questions={SITE.services.faq} />
 
       {/* ============================================================ */}
@@ -221,9 +241,9 @@ export default function ServicesPage() {
                       </Button>
                       <Link
                         className="service-detail__secondary-link"
-                        href={`${SITE.ui.enquireHref}?service=${service.number}`}
+                        href={`/services/${service.slug}`}
                       >
-                        <span>Ask about batch lead time</span>
+                        <span>Full specification & FAQs</span>
                         <span aria-hidden="true">→</span>
                       </Link>
                     </div>

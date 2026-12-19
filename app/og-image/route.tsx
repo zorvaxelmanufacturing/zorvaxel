@@ -13,9 +13,25 @@ const PALETTE = {
   moss: "#778D7A",
   steelDark: "#3A4F66",
   sand: "#D4C4A8",
+  amber: "#D97736",
 } as const;
 
-export function GET() {
+function sanitizeParam(value: string | null, fallback: string, maxLen: number): string {
+  if (!value) return fallback;
+  const cleaned = value.replace(/\s+/g, " ").trim();
+  if (!cleaned) return fallback;
+  return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen - 1).trimEnd()}…` : cleaned;
+}
+
+export function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const title = sanitizeParam(searchParams.get("title"), SITE.home.hero.title, 92);
+  const eyebrow = sanitizeParam(searchParams.get("eyebrow"), SITE.home.hero.label, 64);
+  const subtitle = sanitizeParam(searchParams.get("subtitle"), SITE.tagline, 110);
+  const badge = sanitizeParam(searchParams.get("badge"), "NO MOQ · 50-UNIT PILOT", 32);
+
+  const titleFontSize = title.length > 62 ? 46 : title.length > 44 ? 54 : 62;
+
   return new ImageResponse(
     (
       <div
@@ -34,55 +50,78 @@ export function GET() {
           style={{
             display: "flex",
             position: "relative",
-            zIndex: 2,
             flexDirection: "column",
-            width: "760px",
-            padding: "58px 0 0 74px",
+            width: "750px",
+            padding: "56px 0 0 72px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <svg height="34" viewBox="0 0 22 34" width="22" aria-hidden="true">
-              <path d="M11 2 C11 2 3 13 3 21 a8 8 0 0 0 16 0 C19 13 11 2 11 2Z" fill="none" stroke={PALETTE.navy} strokeWidth="1.5" />
-              <path d="M11 7 v17" fill="none" stroke={PALETTE.moss} strokeLinecap="round" strokeWidth="1.5" />
-            </svg>
-            <span style={{ fontSize: "29px", letterSpacing: "-1px" }}>{SITE.name}</span>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "660px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+              <svg height="34" viewBox="0 0 22 34" width="22" aria-hidden="true">
+                <path d="M11 2 C11 2 3 13 3 21 a8 8 0 0 0 16 0 C19 13 11 2 11 2Z" fill="none" stroke={PALETTE.navy} strokeWidth="1.5" />
+                <path d="M11 7 v17" fill="none" stroke={PALETTE.moss} strokeLinecap="round" strokeWidth="1.5" />
+              </svg>
+              <span style={{ fontSize: "29px", letterSpacing: "-1px" }}>{SITE.name}</span>
+            </div>
+            <span
+              style={{
+                display: "flex",
+                padding: "6px 12px",
+                backgroundColor: PALETTE.navy,
+                color: PALETTE.parchment,
+                fontFamily: "Arial, sans-serif",
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "1.5px",
+              }}
+            >
+              {badge}
+            </span>
           </div>
+
           <div
             style={{
               display: "flex",
-              marginTop: "68px",
+              marginTop: "56px",
               color: PALETTE.steelDark,
               fontFamily: "Arial, sans-serif",
-              fontSize: "15px",
+              fontSize: "14px",
+              fontWeight: 700,
               letterSpacing: "2px",
+              textTransform: "uppercase",
             }}
           >
-            {SITE.home.hero.label}
+            {eyebrow}
           </div>
+
           <div
             style={{
               display: "flex",
-              maxWidth: "670px",
+              maxWidth: "660px",
+              marginTop: "20px",
+              fontSize: `${titleFontSize}px`,
+              letterSpacing: "-2px",
+              lineHeight: 1.06,
+            }}
+          >
+            {title}
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              maxWidth: "620px",
               marginTop: "24px",
-              fontSize: "65px",
-              letterSpacing: "-2.5px",
-              lineHeight: 1.02,
-            }}
-          >
-            {SITE.home.hero.title}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: "26px",
               color: PALETTE.steelDark,
               fontFamily: "Arial, sans-serif",
               fontSize: "20px",
+              lineHeight: 1.4,
             }}
           >
-            {SITE.tagline}
+            {subtitle}
           </div>
         </div>
+
         <div
           style={{
             display: "flex",
@@ -108,6 +147,7 @@ export function GET() {
             <path d="M80 16c0 0-8 11-8 17a8 8 0 0 0 16 0c0-6-8-17-8-17Z" fill={PALETTE.moss} />
           </svg>
         </div>
+
         <div
           style={{
             display: "flex",

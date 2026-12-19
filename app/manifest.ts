@@ -12,6 +12,11 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0D1B2A",
     icons: [
       {
+        src: "/dropper-mark.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
         src: "/dropper-mark.svg",
         sizes: "any",
         type: "image/svg+xml",
