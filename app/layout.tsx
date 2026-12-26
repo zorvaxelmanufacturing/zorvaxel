@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WebSiteJsonLd } from "@/components/JsonLd";
@@ -67,6 +68,18 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppFloat />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-3DWJSH4MRM"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-3DWJSH4MRM');
+          `}
+        </Script>
       </body>
     </html>
   );
