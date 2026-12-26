@@ -92,7 +92,7 @@ export function ArticleJsonLd({
       url: origin,
       logo: {
         "@type": "ImageObject",
-        url: `${origin}/dropper-mark.png`,
+        url: `${origin}/zorvaxel-logo.png`,
       },
     },
     image: [ogUrl.toString()],
@@ -304,7 +304,7 @@ export function WebSiteJsonLd() {
         url: origin,
         logo: {
           "@type": "ImageObject",
-          url: `${origin}/dropper-mark.png`,
+          url: `${origin}/zorvaxel-logo.png`,
         },
         image: [
           `${origin}/og-image`,

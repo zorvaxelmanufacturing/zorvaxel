@@ -342,7 +342,6 @@ textarea {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 10px;
   color: var(--ink);
   text-decoration: none;
   transition: opacity 180ms ease;
@@ -352,26 +351,19 @@ textarea {
   opacity: 0.85;
 }
 
-.wordmark__mark {
-  width: 18px;
-  height: 26px;
-  color: var(--ink);
-}
-
-.wordmark__text {
-  display: inline-flex;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: 26px;
-  letter-spacing: -0.025em;
-  line-height: 1;
+.wordmark__image {
+  display: block;
+  width: auto;
+  height: 36px;
+  object-fit: contain;
 }
 
 .wordmark--inverse {
   color: var(--footer-text);
 }
 
-.wordmark--inverse .wordmark__mark {
-  color: var(--footer-text);
+.wordmark--inverse .wordmark__image {
+  height: 44px;
 }
 
 .desktop-navigation {

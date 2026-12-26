@@ -40,7 +40,7 @@ export function Header() {
     <>
       <header className={`site-header${isScrolled ? " site-header--scrolled" : ""}`}>
         <div className="page-shell site-header__inner">
-          <Wordmark href="/" />
+          <Wordmark href="/" priority />
           
           <nav className="desktop-navigation" aria-label={SITE.ui.mainNavigationLabel}>
             {SITE.navigation.map((item) => {

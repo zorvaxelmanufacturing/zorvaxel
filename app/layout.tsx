@@ -39,11 +39,11 @@ export const metadata = createPageMetadata({
 
 metadata.icons = {
   icon: [
-    { url: "/dropper-mark.png", sizes: "512x512", type: "image/png" },
-    { url: "/dropper-mark.svg", type: "image/svg+xml" },
+    { url: "/zorvaxel-mark.png", sizes: "512x512", type: "image/png" },
+    { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
   ],
-  shortcut: "/dropper-mark.png",
-  apple: "/dropper-mark.png",
+  shortcut: "/favicon.ico",
+  apple: "/apple-touch-icon.png",
 };
 metadata.manifest = "/manifest.webmanifest";
 

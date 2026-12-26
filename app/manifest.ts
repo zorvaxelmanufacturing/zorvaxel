@@ -12,14 +12,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0D1B2A",
     icons: [
       {
-        src: "/dropper-mark.png",
+        src: "/zorvaxel-mark.png",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        src: "/dropper-mark.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
       },
     ],
   };

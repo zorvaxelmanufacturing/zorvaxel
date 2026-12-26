@@ -1,7 +1,12 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE } from "@/lib/site";
 
 export const runtime = "nodejs";
+
+const logoBuffer = readFileSync(path.join(process.cwd(), "public", "zorvaxel-logo.png"));
+const logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
 
 // OG images render outside the document, so CSS custom properties are unavailable.
 // Keep these literals in sync with the palette tokens in app/globals.css.
@@ -56,13 +61,13 @@ export function GET(request: Request) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "660px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-              <svg height="34" viewBox="0 0 22 34" width="22" aria-hidden="true">
-                <path d="M11 2 C11 2 3 13 3 21 a8 8 0 0 0 16 0 C19 13 11 2 11 2Z" fill="none" stroke={PALETTE.navy} strokeWidth="1.5" />
-                <path d="M11 7 v17" fill="none" stroke={PALETTE.moss} strokeLinecap="round" strokeWidth="1.5" />
-              </svg>
-              <span style={{ fontSize: "29px", letterSpacing: "-1px" }}>{SITE.name}</span>
-            </div>
+            <img
+              alt={SITE.name}
+              height={46}
+              src={logoDataUri}
+              style={{ objectFit: "contain" }}
+              width={199}
+            />
             <span
               style={{
                 display: "flex",
